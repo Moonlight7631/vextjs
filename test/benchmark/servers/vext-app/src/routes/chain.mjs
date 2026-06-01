@@ -55,15 +55,12 @@ function makeRouteDefinition(routes, collector, factory) {
 }
 
 // ── 路由定义 ─────────────────────────────────────────────────
-// GET /chain → 3 层中间件逻辑内联到 handler 中
+// GET /chain → 3 层 handler 内联业务逻辑
 //
-// 由于简化版 makeRouteDefinition 不支持路由级中间件链，
-// 将 3 层中间件的逻辑（计时 / requestId / 鉴权模拟）内联到 handler 中。
-// 这模拟了真实场景中 handler 内部的多层业务逻辑处理开销。
+// 历史兼容场景：将 3 层逻辑（计时 / requestId / 鉴权模拟）内联到 handler 中。
+// 它用于测量 handler 内部业务逻辑开销，不代表真实 vext middleware chain。
 //
-// 注意：vext 的全局中间件（requestId、cors、bodyParser、rateLimit、
-// accessLog、responseWrapper）仍然正常执行，这里额外测量的是
-// handler 内部的业务逻辑层开销。
+// 如需测量真实 route-level middleware chain，请使用 /middleware-chain。
 
 const routes = [];
 const collector = createCollector(routes);
